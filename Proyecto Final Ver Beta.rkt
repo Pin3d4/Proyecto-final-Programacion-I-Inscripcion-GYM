@@ -271,7 +271,7 @@
                 (with-output-to-file "Datos_inscritos.txt" #:exists 'append
                   (lambda ()
                     (printf "~a,~a,~a,~a,~a,~a,~a\n" nombre apellido edad cedula sexo plan correo)))
-              (send ventana-inscripcion-nopremium show #f)
+              (send ventana-inscripcion-nopremium show #f) (send panel-pago-nopremium reflow-container)
               (send ventana-pago-nopremium show #t)]))])
 
 ;ventana pago exitoso 
@@ -444,15 +444,15 @@
           (lambda ()
             (printf "~a,~a,~a,~a,~a,~a,~a,~a\n"
                     nombre apellido edad cedula sexo plan correo matricula-elegida)))
-        (send ventana-inscripcion-premium show #f)
+        (send ventana-inscripcion-premium show #f) (send panel-pago-nopremium reflow-container)
         (send ventana-pago-nopremium show #t)]))])
 
-(define fuente-texto-pago (make-object font% 30 'decorative 'italic 'bold))
+(define fuente-texto-pago (make-object font% 30 'decorative 'normal 'bold))
 
 (define panel-pago-nopremium
   (new vertical-panel%
   [parent ventana-pago-nopremium]
-  [alignment '(left top)]
+  [alignment '(center top)]
     [horiz-margin 20][vert-margin 20]
     [spacing 10]))
 
@@ -461,6 +461,8 @@
     [parent panel-pago-nopremium]
     [label "Inscrito: ?"]
     [auto-resize #t]
+    [min-width 500]
+    [stretchable-width #f]
     [font fuente-texto-pago]))
 
 (define mensaje-total-nopremium
@@ -469,6 +471,8 @@
     [label "Total a pagar: ?"]
     [vert-margin 35]
     [auto-resize #t]
+    [min-width 500]
+    [stretchable-width #f]
     [font fuente-texto-pago]))
 
 (define (calcular-total plan precio-base)
